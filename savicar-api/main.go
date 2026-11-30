@@ -6,6 +6,7 @@
 package main
 
 import (
+	"context"
 	"embed"
 	"io"
 	"io/fs"
@@ -305,6 +306,9 @@ func main() {
 	whatsAppHandler := handler.NewWhatsAppHandler(tenantConfigSvc, serviceOrderSvc, paymentSvc, citySvc, stateSvc, svc, conn)
 	vehicleLookupHandler := handler.NewVehicleLookupHandler(customerModelSvc)
 
+	// Backup
+	backupSvc := newBackupService(conn)
+
 	r := gin.Default()
 	r.SetTrustedProxies(nil)
 	r.Use(middleware.Recovery())
@@ -392,6 +396,10 @@ func main() {
 	userHandler.RegisterRoutes(api)
 	auditHandler.RegisterRoutes(api)
 	notificationHandler.RegisterRoutes(api)
+	if backupSvc != nil {
+		handler.NewBackupHandler(backupSvc).RegisterRoutes(api)
+		go backupSvc.Scheduler(context.Background())
+	}
 
 	// Start HTTP server in background
 	go func() {

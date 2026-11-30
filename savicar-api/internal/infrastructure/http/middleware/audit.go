@@ -84,5 +84,7 @@ func truncate(s string, max int) string {
 
 // skipAudit paths that should never be audited
 func shouldSkip(path string) bool {
-	return strings.HasPrefix(path, "/swagger") || path == "/auth/login"
+	return strings.HasPrefix(path, "/swagger") || path == "/auth/login" ||
+		// restore uploads are whole database archives: never keep them as audit payload
+		path == "/backups/restore-upload"
 }
