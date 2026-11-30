@@ -213,6 +213,7 @@ export default function NfsePage() {
 
   return (
     <div className="crud-page">
+      <div className="tax-notice">⚠️ Confira as informações tributárias com seu contador</div>
       <div className="crud-toolbar">
         <h2>NFS-e (Serviços)</h2>
       </div>

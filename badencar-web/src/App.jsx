@@ -35,11 +35,23 @@ import ConfigurarWhatsAppPage from './pages/ConfigurarWhatsAppPage'
 import DadosEmpresaPage from './pages/DadosEmpresaPage'
 import AuditPage from './pages/AuditPage'
 import UsersPage, { UserNewPage, UserEditPage } from './pages/UsersPage'
+import NfPage, { NfNewPage, NfEditPage } from './pages/NfPage'
+import NfsePage from './pages/NfsePage'
+import NfseListPage from './pages/NfseListPage'
+import GraficosPage from './pages/GraficosPage'
+import GraficosLinhaTempoPage from './pages/GraficosLinhaTempoPage'
 import './App.css'
 
 const NAV_LINKS = [
   { to: '/appointments', label: 'Agendamento', highlight: true },
   { to: '/service-orders', label: 'Ordens de Serviço' },
+  {
+    label: 'Notas Fiscais',
+    children: [
+      { to: '/nfse-lista', label: 'NFS-e (Serviços)' },
+      { to: '/nf', label: 'NF-e (Vendas)' },
+    ],
+  },
   { to: '/inventory', label: 'Estoque' },
   { to: '/technicians', label: 'Técnicos' },
   {
@@ -50,6 +62,13 @@ const NAV_LINKS = [
     ],
   },
   { to: '/resources', label: 'Recursos' },
+  {
+    label: 'Gráficos',
+    children: [
+      { to: '/graficos/servicos-marcas-modelos', label: 'Serviços Por Marcas/Modelos' },
+      { to: '/graficos/os-linha-do-tempo', label: 'OS na Linha do Tempo' },
+    ],
+  },
 ]
 
 const AUX_LINKS = [
@@ -241,6 +260,12 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<Navigate to="/service-orders" replace />} />
 
+          <Route path="/nf/new" element={<NfNewPage />} />
+          <Route path="/nf/edit" element={<NfEditPage />} />
+          <Route path="/nf" element={<NfPage />} />
+          <Route path="/nfse" element={<NfsePage />} />
+          <Route path="/nfse-lista" element={<NfseListPage />} />
+
           <Route path="/makes/new" element={<VehicleMakeNewPage />} />
           <Route path="/makes/edit" element={<VehicleMakeEditPage />} />
           <Route path="/makes" element={<VehicleMakePage />} />
@@ -320,6 +345,9 @@ function AppShell() {
           <Route path="/users" element={<UsersPage />} />
           <Route path="/audit" element={<AuditPage />} />
           <Route path="/imagens-os" element={<ImagensOS />} />
+          <Route path="/graficos" element={<Navigate to="/graficos/servicos-marcas-modelos" replace />} />
+          <Route path="/graficos/servicos-marcas-modelos" element={<GraficosPage />} />
+          <Route path="/graficos/os-linha-do-tempo" element={<GraficosLinhaTempoPage />} />
           <Route path="/relatorios/financeiro/pagamentos" element={<RelatorioPagamentosPage />} />
           <Route path="/relatorios/financeiro/resultado-os" element={<RelatorioOperacaoPage />} />
         </Routes>

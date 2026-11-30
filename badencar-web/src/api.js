@@ -598,6 +598,51 @@ export async function deleteOperationalCost(id) {
 }
 
 // ── Financial Report ──────────────────────────────────────────
+export async function fetchOrdersByModel(idMake, dateFrom, dateTo) {
+  const q = new URLSearchParams({ id_make: String(idMake) })
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-by-model?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function fetchOrdersByCar(idModel, dateFrom, dateTo) {
+  const q = new URLSearchParams({ id_model: String(idModel) })
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-by-car?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function fetchOrdersOfCar(idCustomerModel, dateFrom, dateTo) {
+  const q = new URLSearchParams({ id_customer_model: String(idCustomerModel) })
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-of-car?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function fetchOrdersByPeriod(groupBy, dateFrom, dateTo) {
+  const q = new URLSearchParams({ group_by: groupBy })
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-by-period?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function fetchOrdersByMake(dateFrom, dateTo) {
+  const q = new URLSearchParams()
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-by-make?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
 export async function fetchDailyFinancialReport(dateFrom, dateTo) {
   const to = dateTo || dateFrom
   const res = await apiFetch(`${BASE}/reports/financial/daily?date_from=${dateFrom}&date_to=${to}`)
@@ -714,5 +759,96 @@ export async function updateUser(id, data) {
 }
 export async function deleteUser(id) {
   const res = await apiFetch(`${BASE}/users/${id}`, { method: 'DELETE' })
+  if (!res.ok) throw new Error(await res.text())
+}
+
+// â”€â”€ NFS-e â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+export async function emitirNfse(payload) {
+  const res = await apiFetch(`${BASE}/nfse/emitir`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+  const data = await res.json().catch(() => null)
+  if (!res.ok) {
+    const message = (data && (data.error || data.message)) || `Erro ao emitir NFS-e (HTTP ${res.status})`
+    const err = new Error(message)
+    err.data = data
+    err.status = res.status
+    throw err
+  }
+  return data
+}
+export async function consultarNfse(ref, tomador, valorServico) {
+  const params = new URLSearchParams()
+  if (tomador) params.set('tomador', tomador)
+  if (valorServico) params.set('valor_servico', valorServico)
+  const qs = params.toString()
+  const res = await apiFetch(`${BASE}/nfse/emitir/${encodeURIComponent(ref)}${qs ? `?${qs}` : ''}`)
+  const data = await res.json().catch(() => null)
+  if (!res.ok) {
+    const message = (data && (data.error || data.message)) || `Erro ao consultar NFS-e (HTTP ${res.status})`
+    const err = new Error(message)
+    err.data = data
+    err.status = res.status
+    throw err
+  }
+  return data
+}
+export async function previewNfsePdf(payload) {
+  const res = await apiFetch(`${BASE}/nfse/preview`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+  if (!res.ok) {
+    const data = await res.json().catch(() => null)
+    throw new Error((data && (data.error || data.message)) || `Erro ao gerar prévia do PDF (HTTP ${res.status})`)
+  }
+  return res.blob()
+}
+
+// ── NF ──────────────────────────────────────────────
+export async function fetchAllNf(tipo) {
+  const url = tipo != null ? `${BASE}/nf?tipo=${tipo}` : `${BASE}/nf`
+  const res = await apiFetch(url)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+export async function fetchNfNextNumero() {
+  const res = await apiFetch(`${BASE}/nf/next-numero`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+export async function fetchNfById(numero) {
+  const res = await apiFetch(`${BASE}/nf/${numero}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+export async function createNf(data) {
+  const res = await apiFetch(`${BASE}/nf`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+export async function updateNf(numero, data) {
+  const res = await apiFetch(`${BASE}/nf/${numero}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+export async function deleteNf(numero) {
+  const res = await apiFetch(`${BASE}/nf/${numero}`, { method: 'DELETE' })
+  if (!res.ok) throw new Error(await res.text())
+}
+
+// ── ProdutoNf ───────────────────────────────────────
+export async function fetchProdutosNfByNf(numero) {
+  const res = await apiFetch(`${BASE}/produtos-nf/nf/${numero}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+export async function createProdutoNf(data) {
+  const res = await apiFetch(`${BASE}/produtos-nf`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+export async function updateProdutoNf(id, data) {
+  const res = await apiFetch(`${BASE}/produtos-nf/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+export async function deleteProdutoNf(id) {
+  const res = await apiFetch(`${BASE}/produtos-nf/${id}`, { method: 'DELETE' })
   if (!res.ok) throw new Error(await res.text())
 }

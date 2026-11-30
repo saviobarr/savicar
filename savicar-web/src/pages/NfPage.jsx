@@ -402,6 +402,7 @@ export function NfForm({ initialData, onSaved, onCancel }) {
 
   return (
     <form onSubmit={handleSubmit} className="crud-form">
+      <div className="tax-notice">⚠️ Confira as informações tributárias com seu contador</div>
       <div className="form-group">
         <label>Série</label>
         <input type="text" name="serie" value={form.serie} onChange={handleChange} />

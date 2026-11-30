@@ -38,6 +38,8 @@ import AuditPage from './pages/AuditPage'
 import NfPage, { NfNewPage, NfEditPage } from './pages/NfPage'
 import NfsePage from './pages/NfsePage'
 import NfseListPage from './pages/NfseListPage'
+import GraficosPage from './pages/GraficosPage'
+import GraficosLinhaTempoPage from './pages/GraficosLinhaTempoPage'
 import './App.css'
 
 const NAV_LINKS = [
@@ -60,6 +62,13 @@ const NAV_LINKS = [
     ],
   },
   { to: '/resources', label: 'Recursos' },
+  {
+    label: 'Gráficos',
+    children: [
+      { to: '/graficos/servicos-marcas-modelos', label: 'Serviços Por Marcas/Modelos' },
+      { to: '/graficos/os-linha-do-tempo', label: 'OS na Linha do Tempo' },
+    ],
+  },
 ]
 
 const AUX_LINKS = [
@@ -338,7 +347,10 @@ function AppShell() {
           <Route path="/financeiro/operacao" element={<OperationalCostsPage />} />
 
           <Route path="/imagens-os" element={<ImagensOS />} />
-          <Route path="/relatorios/financeiro/pagamentos" element={<RelatorioPagamentosPage />} />
+          <Route path="/graficos" element={<Navigate to="/graficos/servicos-marcas-modelos" replace />} />
+          <Route path="/graficos/servicos-marcas-modelos" element={<GraficosPage />} />
+          <Route path="/graficos/os-linha-do-tempo" element={<GraficosLinhaTempoPage />} />
+          <Route path="/relatorios/financeiro/pagamentos"element={<RelatorioPagamentosPage />} />
           <Route path="/relatorios/financeiro/resultado-os" element={<RelatorioOperacaoPage />} />
 
           <Route path="/configuracoes/dados-empresa" element={<DadosEmpresaPage />} />

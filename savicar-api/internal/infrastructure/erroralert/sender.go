@@ -189,6 +189,14 @@ func (s *Sender) send(text string) bool {
 	return true
 }
 
+// SendText delivers text to the support number once, without retries or
+// de-duplication, and reports whether Evolution accepted it. Callers that need
+// the outcome right away (e.g. the public lead form, which falls back to a
+// wa.me link on failure) use this instead of Notify.
+func (s *Sender) SendText(text string) bool {
+	return s.send(text)
+}
+
 func sanitizePhone(p string) string {
 	replacer := strings.NewReplacer(" ", "", "-", "", "(", "", ")", "", "+", "")
 	p = replacer.Replace(p)

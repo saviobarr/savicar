@@ -21,6 +21,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
+import android.view.OrientationEventListener
+import android.view.Surface
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -51,14 +53,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -4195,7 +4201,54 @@ private fun CameraCaptureScreen(
         if (!hasCameraPermission) permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
-    Dialog(onDismissRequest = onCancel, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    // Garantia extra contra a barra de navegação: em alguns aparelhos (ex.: Galaxy S24+) o Dialog
+    // não recebe o inset da barra, então o botão ficava atrás dos botões voltar/home. Esta folga usa
+    // a altura real da barra de navegação do sistema (recurso nav bar height) e é somada à margem
+    // do botão quando o inset chega como 0; quando o inset vem correto, só completa a diferença.
+    val density = LocalDensity.current
+    val navBarHeight = remember(context) {
+        val res = context.resources
+        val id = res.getIdentifier("navigation_bar_height", "dimen", "android")
+        val navPx = if (id > 0) res.getDimensionPixelSize(id) else 0
+        with(density) { navPx.toDp() }
+    }
+    val insetBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val extraBottomClearance = (navBarHeight - insetBottom).coerceAtLeast(0.dp)
+
+    // Orientação do aparelho (sensor) em graus no sentido horário a partir da posição natural,
+    // arredondada para 0/90/180/270. A tela do app pode não girar (rotação automática desligada ou
+    // bloqueada), então o botão compara a posição do aparelho com a rotação atual da tela e se
+    // reposiciona para ficar sempre na base de quem segura o celular, girando o conteúdo junto.
+    var deviceOrientation by remember { mutableIntStateOf(0) }
+    DisposableEffect(context) {
+        val listener = object : OrientationEventListener(context) {
+            override fun onOrientationChanged(orientation: Int) {
+                if (orientation == ORIENTATION_UNKNOWN) return
+                deviceOrientation = ((orientation + 45) / 90 * 90) % 360
+            }
+        }
+        if (listener.canDetectOrientation()) listener.enable()
+        onDispose { listener.disable() }
+    }
+    LocalConfiguration.current // relê a rotação da tela quando a configuração mudar
+    val displayRotation = LocalView.current.display?.rotation ?: Surface.ROTATION_0
+    val displayOrientation = when (displayRotation) {
+        Surface.ROTATION_90 -> 270
+        Surface.ROTATION_180 -> 180
+        Surface.ROTATION_270 -> 90
+        else -> 0
+    }
+    // Quanto o aparelho está girado (horário) em relação ao layout atual: 0 = base da tela embaixo.
+    val relativeRotation = (deviceOrientation - displayOrientation + 360) % 360
+
+    // decorFitsSystemWindows = false deixa a janela do Dialog em tela cheia e entrega os insets das
+    // barras do sistema ao Compose. Sem isso, em alguns aparelhos (ex.: Galaxy S24+ com navegação por
+    // 3 botões) o Dialog desenhava sob a barra de navegação sem repassar o inset, e o botão
+    // "Capturar" ficava em cima dos botões voltar/home do Android.
+    Dialog(
+        onDismissRequest = onCancel,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
         Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
             if (!hasCameraPermission) {
                 Column(
@@ -4212,6 +4265,15 @@ private fun CameraCaptureScreen(
                 }
             } else {
                 var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
+                // A foto sai com a orientação em que o aparelho está sendo segurado (EXIF correto).
+                LaunchedEffect(imageCapture, deviceOrientation) {
+                    imageCapture?.targetRotation = when (deviceOrientation) {
+                        90 -> Surface.ROTATION_270
+                        180 -> Surface.ROTATION_180
+                        270 -> Surface.ROTATION_90
+                        else -> Surface.ROTATION_0
+                    }
+                }
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
                     factory = { ctx ->
@@ -4241,7 +4303,26 @@ private fun CameraCaptureScreen(
                     },
                 )
 
+                // A borda da tela que fica embaixo para quem segura o aparelho girado: 90° horário -> direita,
+                // 180° -> topo, 270° -> esquerda. O botão gira no sentido contrário para o texto ficar de pé.
+                Box(
+                    modifier = Modifier
+                        .align(
+                            when (relativeRotation) {
+                                90 -> Alignment.CenterEnd
+                                180 -> Alignment.TopCenter
+                                270 -> Alignment.CenterStart
+                                else -> Alignment.BottomCenter
+                            }
+                        )
+                        .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
+                        .padding(
+                            start = 32.dp, end = 32.dp, top = 32.dp,
+                            bottom = 32.dp + (if (relativeRotation == 0) extraBottomClearance else 0.dp),
+                        ),
+                ) {
                 Button(
+                    modifier = Modifier.graphicsLayer { rotationZ = -relativeRotation.toFloat() },
                     onClick = {
                         val capture = imageCapture ?: return@Button
                         val file = outputFile()
@@ -4261,12 +4342,16 @@ private fun CameraCaptureScreen(
                             },
                         )
                     },
-                    modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(32.dp),
                 ) { Text("📷 Capturar") }
+                }
 
                 TextButton(
                     onClick = onCancel,
-                    modifier = Modifier.align(Alignment.TopStart).padding(16.dp),
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
+                        .padding(16.dp)
+                        .graphicsLayer { rotationZ = -relativeRotation.toFloat() },
                 ) { Text("Cancelar", color = Color.White) }
             }
         }

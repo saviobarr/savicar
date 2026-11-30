@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Savicar ERP — O sistema que roda no ritmo da sua oficina</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#1e293b" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +27,7 @@
         <a href="#como-funciona">Recursos</a>
         <a href="#como-funciona">Como Funciona</a>
         <a href="#diferenciais">Diferenciais</a>
+        <a href="#fiscal">Fiscal</a>
       </nav>
       <a href="#demonstracao" class="btn btn--primary navbar__cta">Agendar Demonstração</a>
       <button class="navbar__hamburger" id="hamburger" aria-label="Menu">
@@ -289,6 +295,77 @@
     </div>
   </section>
 
+  <!-- ===================== WHATSAPP ===================== -->
+  <section class="wpp" id="whatsapp">
+    <div class="container wpp__inner">
+      <div class="wpp__content">
+        <p class="section-tag section-tag--light">WhatsApp integrado</p>
+        <h2 class="wpp__title">O cliente acompanha o serviço. <span class="highlight">Sem você sair do sistema.</span></h2>
+        <p class="wpp__text">
+          Envie a O.S. e as fotos do veículo direto para o WhatsApp do cliente, com um clique, de dentro do Savicar.
+          Sem baixar arquivo, sem pegar o celular, sem copiar e colar.
+        </p>
+        <ul class="wpp-list">
+          <li>
+            <span class="wpp-list__icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+            <div>
+              <strong>O.S. em PDF, já com as fotos</strong>
+              <p>O documento completo chega ao cliente com as fotos do serviço anexadas.</p>
+            </div>
+          </li>
+          <li>
+            <span class="wpp-list__icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+            <div>
+              <strong>Fotos e vídeos do veículo</strong>
+              <p>Escolha quais imagens enviar e mostre ao cliente o que foi feito.</p>
+            </div>
+          </li>
+          <li>
+            <span class="wpp-list__icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+            <div>
+              <strong>Direto da tela da O.S.</strong>
+              <p>Um clique na própria O.S. O sistema confere se o número é de WhatsApp antes de enviar.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="wpp__visual">
+        <div class="wpp-chat">
+          <div class="wpp-chat__header">
+            <span class="wpp-chat__avatar">O</span>
+            <div>
+              <div class="wpp-chat__name">Oficina do Carlos</div>
+              <div class="wpp-chat__status">enviado pelo Savicar</div>
+            </div>
+          </div>
+          <div class="wpp-chat__body">
+            <div class="wpp-msg">
+              <div class="wpp-msg__doc">
+                <span class="wpp-msg__doc-icon">PDF</span>
+                <div>
+                  <div class="wpp-msg__doc-name">OS_1024.pdf</div>
+                  <div class="wpp-msg__doc-meta">Ordem de Serviço &middot; com fotos</div>
+                </div>
+              </div>
+              <span class="wpp-msg__time">09:42 &#10003;&#10003;</span>
+            </div>
+            <div class="wpp-msg">
+              <div class="wpp-msg__photos">
+                <span class="wpp-msg__photo wpp-msg__photo--a"></span>
+                <span class="wpp-msg__photo wpp-msg__photo--b"></span>
+              </div>
+              <span class="wpp-msg__time">09:42 &#10003;&#10003;</span>
+            </div>
+            <div class="wpp-msg wpp-msg--in">
+              Perfeito, pode seguir com o serviço! &#128077;
+              <span class="wpp-msg__time">09:44</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== DIFERENCIAIS / CUSTOMIZAÇÃO ===================== -->
   <section class="custom" id="diferenciais">
     <div class="container">
@@ -335,6 +412,70 @@
     </div>
   </section>
 
+  <!-- ===================== MÓDULO FISCAL ===================== -->
+  <section class="fiscal" id="fiscal">
+    <div class="container fiscal__inner">
+      <div class="fiscal__content">
+        <p class="section-tag">Módulo Fiscal</p>
+        <h2 class="section-title">Nota fiscal sem dor de cabeça. <span class="highlight">Já preparado para a Reforma Tributária.</span></h2>
+        <p class="section-text">
+          Emita a NFS-e direto da O.S., sem digitar tudo de novo. O módulo fiscal do Savicar já usa o padrão
+          do Sistema Nacional da NFS-e, o mesmo layout que passa a incorporar o IBS e a CBS, e acompanha as
+          atualizações para a sua oficina não ser pega de surpresa.
+        </p>
+        <ul class="fiscal-list">
+          <li>
+            <span class="fiscal-list__icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+            <div>
+              <strong>Emissão a partir da O.S.</strong>
+              <p>Dados do cliente, do veículo e do serviço já vêm preenchidos.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fiscal-list__icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+            <div>
+              <strong>Padrão Nacional da NFS-e</strong>
+              <p>Layout do Sistema Nacional, base da nova tributação sobre o consumo.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fiscal-list__icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+            <div>
+              <strong>Prévia e consulta da nota</strong>
+              <p>Veja o PDF antes de emitir e acompanhe o status sem sair do sistema.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fiscal-list__icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+            <div>
+              <strong>Atualizações acompanhadas</strong>
+              <p>Quando o layout fiscal mudar, o Savicar se adapta. Você não precisa trocar de sistema.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="fiscal__visual">
+        <div class="finance-card fiscal-doc">
+          <div class="finance-card__header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            NFS-e &middot; Padrão Nacional
+            <span class="fiscal-doc__status">Autorizada</span>
+          </div>
+          <div class="fiscal-doc__rows">
+            <div class="fiscal-doc__row"><span>O.S.</span><strong>#1024</strong></div>
+            <div class="fiscal-doc__row"><span>Tomador</span><strong>Carlos Mendes</strong></div>
+            <div class="fiscal-doc__row"><span>Serviço</span><strong>Revisão completa</strong></div>
+            <div class="fiscal-doc__row"><span>Valor do serviço</span><strong>R$ 480,00</strong></div>
+          </div>
+          <div class="fiscal-doc__ready">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Preparado para a Reforma Tributária
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== FORMULÁRIO DE CAPTURA ===================== -->
   <section class="cta-form" id="demonstracao">
     <div class="container cta-form__inner">
@@ -359,6 +500,7 @@
       </div>
       <div class="cta-form__form-wrap">
         <form class="form" id="lead-form">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
           <div class="form__group">
             <label for="name">Seu Nome</label>
             <input type="text" id="name" name="name" placeholder="Ex: Carlos Mendes" required />
@@ -423,6 +565,7 @@
         <a href="#como-funciona">Como Funciona</a>
         <a href="#financeiro">Financeiro</a>
         <a href="#diferenciais">Diferenciais</a>
+        <a href="#fiscal">Fiscal</a>
         <a href="#demonstracao">Demonstração</a>
       </div>
     </div>

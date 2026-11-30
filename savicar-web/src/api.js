@@ -615,7 +615,52 @@ export async function fetchDailyFinancialReport(dateFrom, dateTo) {
   return res.json()
 }
 
-// â”€â”€ CostCategory â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+export async function fetchOrdersByModel(idMake, dateFrom, dateTo) {
+  const q = new URLSearchParams({ id_make: String(idMake) })
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-by-model?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function fetchOrdersByCar(idModel, dateFrom, dateTo) {
+  const q = new URLSearchParams({ id_model: String(idModel) })
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-by-car?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function fetchOrdersOfCar(idCustomerModel, dateFrom, dateTo) {
+  const q = new URLSearchParams({ id_customer_model: String(idCustomerModel) })
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-of-car?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function fetchOrdersByPeriod(groupBy, dateFrom, dateTo) {
+  const q = new URLSearchParams({ group_by: groupBy })
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-by-period?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+export async function fetchOrdersByMake(dateFrom, dateTo) {
+  const q = new URLSearchParams()
+  if (dateFrom) q.set('date_from', dateFrom)
+  if (dateTo) q.set('date_to', dateTo)
+  const res = await apiFetch(`${BASE}/reports/charts/orders-by-make?${q}`)
+  if (!res.ok) throw new Error(await res.text())
+  return res.json()
+}
+
+// â”€â”€ CostCategoryâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export async function fetchAllCostCategory() {
   const res = await apiFetch(`${BASE}/cost-categories`)
   if (!res.ok) throw new Error(await res.text())

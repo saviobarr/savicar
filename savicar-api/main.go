@@ -14,10 +14,8 @@ import (
 	"mime"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
-	"time"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -26,13 +24,13 @@ import (
 
 	"savicar-api/db"
 	_ "savicar-api/docs"
-	"savicar-api/icon"
 	appcity "savicar-api/internal/application/city"
 	appcontact "savicar-api/internal/application/contact"
 	appcostcategory "savicar-api/internal/application/costcategory"
 	appcountry "savicar-api/internal/application/country"
 	appcustomer "savicar-api/internal/application/customer"
 	appcustomermodel "savicar-api/internal/application/customermodel"
+	appchartreport "savicar-api/internal/application/chartreport"
 	appfinancialreport "savicar-api/internal/application/financialreport"
 	appfuel "savicar-api/internal/application/fuel"
 	appinventory "savicar-api/internal/application/inventory"
@@ -68,7 +66,6 @@ import (
 	"savicar-api/internal/infrastructure/persistence"
 	"savicar-api/internal/infrastructure/storage"
 
-	"github.com/getlantern/systray"
 )
 
 //go:embed dist
@@ -270,6 +267,9 @@ func main() {
 	stateSvc := appstate.NewService(stateRepo)
 	stateHandler := handler.NewStateHandler(stateSvc)
 
+	// Chart Report
+	chartReportHandler := handler.NewChartReportHandler(appchartreport.NewService(persistence.NewChartReportRepository(conn)))
+
 	// Financial Report
 	financialReportRepo := persistence.NewFinancialReportRepository(conn)
 	financialReportSvc := appfinancialreport.NewService(financialReportRepo)
@@ -318,6 +318,7 @@ func main() {
 	// ── Public routes (no auth) ──────────────────────────────────
 	handler.RegisterAuthRoutes(r, conn)
 	tenantConfigHandler.RegisterPublicRoutes(r)
+	handler.NewLeadHandler(erroralert.NewSenderFromEnv()).RegisterPublicRoutes(r)
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	// Lightweight reachability check — used by the mobile app to detect
@@ -383,6 +384,7 @@ func main() {
 	operationalCostsHandler.RegisterRoutes(api)
 	costCategoryHandler.RegisterRoutes(api)
 	financialReportHandler.RegisterRoutes(api)
+	chartReportHandler.RegisterRoutes(api)
 	tenantConfigHandler.RegisterRoutes(api)
 	whatsAppHandler.RegisterRoutes(api)
 	nfseHandler.RegisterRoutes(api)
@@ -398,42 +400,11 @@ func main() {
 		}
 	}()
 
-	// Open browser once the server is ready
-	go func() {
-		for {
-			resp, err := http.Get("http://localhost:8080/index.html")
-			if err == nil {
-				resp.Body.Close()
-				exec.Command("cmd", "/c", "start", "http://localhost:8080/service-orders").Start()
-				return
-			}
-			time.Sleep(200 * time.Millisecond)
-		}
-	}()
-
 	if err := discovery.StartDiscoveryListener(8080); err != nil {
 		slog.Error("could not start discovery service", "error", err)
 		// não é fatal — a API continua funcionando mesmo sem discovery
 	}
 
-	// System tray icon — right-click to open browser or quit
-	systray.Run(func() {
-		systray.SetIcon(icon.Load())
-		systray.SetTitle("Savicar")
-		systray.SetTooltip("Savicar — servidor rodando em localhost:8080")
-
-		mOpen := systray.AddMenuItem("Abrir no navegador", "Abre o sistema no navegador padrão")
-		systray.AddSeparator()
-		mQuit := systray.AddMenuItem("Encerrar", "Para o servidor e fecha o aplicativo")
-
-		for {
-			select {
-			case <-mOpen.ClickedCh:
-				exec.Command("cmd", "/c", "start", "http://localhost:8080/service-orders").Start()
-			case <-mQuit.ClickedCh:
-				systray.Quit()
-				os.Exit(0)
-			}
-		}
-	}, nil)
+	// Desktop shell (browser launch + tray icon on Windows; just blocks elsewhere).
+	runDesktopShell()
 }

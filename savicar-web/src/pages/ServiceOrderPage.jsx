@@ -1105,6 +1105,29 @@ const norm = v => (v == null ? '' : String(v))
 const fmtPrice = v => (v != null && v !== '' ? Number(v).toFixed(2) : '')
 const priceKey = v => (v == null || v === '' ? '' : String(Number(v)))
 
+// Money input: shows "R$ 1.234,56" when idle and the editable value (comma decimal) while focused.
+// `value` / `onChange` use a plain dot-decimal string ("1234.56"), so callers keep their number logic.
+function MoneyInput({ value, onChange, ...props }) {
+  const [focused, setFocused] = useState(false)
+  const raw = value == null ? '' : String(value)
+  const shown = focused ? raw.replace('.', ',') : (raw !== '' ? brl(raw) : '')
+  return (
+    <input
+      {...props}
+      type="text" inputMode="decimal"
+      value={shown}
+      onFocus={e => { setFocused(true); e.target.select() }}
+      onBlur={() => setFocused(false)}
+      onChange={e => {
+        let s = e.target.value.replace(/[^\d,.]/g, '').replace(',', '.')
+        const i = s.indexOf('.')
+        if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '').slice(0, 2)
+        onChange(s)
+      }}
+    />
+  )
+}
+
 // Unit price of a product line: the price saved on the OS line (SERVICE_ORDER_PRODUCTS.SALES_PRICE),
 // falling back to the stock price for lines that never had one.
 function lineUnitPrice(p, inv) {
@@ -1287,20 +1310,20 @@ function ProductLineRow({ row, index, lineKey, inventoryItems, inventoryReady, p
         onChange={e => setVals(v => ({ ...v, quantity: e.target.value }))}
       />
       {!isTecnico && (
-        <input
-          type="number" min="0" step="0.01" value={vals.cost_price}
+        <MoneyInput
+          value={vals.cost_price}
           title="Valor de custo desta OS"
-          onChange={e => setVals(v => ({ ...v, cost_price: e.target.value }))}
+          onChange={s => setVals(v => ({ ...v, cost_price: s }))}
         />
       )}
       {!isTecnico && (
-        <input
-          type="number" min="0" step="0.01" value={unitPrice}
+        <MoneyInput
+          value={unitPrice}
           title="Valor unitário desta OS"
-          onChange={e => setVals(v => ({ ...v, sales_price: e.target.value }))}
+          onChange={s => setVals(v => ({ ...v, sales_price: s }))}
         />
       )}
-      {!isTecnico && <input type="text" readOnly tabIndex={-1} value={lineTotal ? brl(lineTotal) : ''} />}
+      {!isTecnico && <input type="text" className="line-total" readOnly tabIndex={-1} value={lineTotal ? brl(lineTotal) : ''} />}
       <button type="button" className="line-delete" title="Excluir linha" tabIndex={-1}
         onMouseDown={e => e.preventDefault()} onClick={remove}><TrashIcon /></button>
       {vals.name.trim() && !matched && !error && (
@@ -1406,10 +1429,10 @@ function ServiceLineRow({ row, index, lineKey, technicians, myTechId, isTecnico,
       )}
       <input type="number" min="0" step="any" value={vals.hours_quantity}
         onChange={e => setField('hours_quantity', e.target.value)} />
-      {!isTecnico && <input type="number" min="0" step="0.01" value={vals.unit_value}
-        onChange={e => setField('unit_value', e.target.value)} />}
-      {!isTecnico && <input type="number" min="0" step="0.01" value={vals.total_value}
-        onChange={e => setField('total_value', e.target.value)} />}
+      {!isTecnico && <MoneyInput value={vals.unit_value}
+        onChange={s => setField('unit_value', s)} />}
+      {!isTecnico && <MoneyInput value={vals.total_value}
+        onChange={s => setField('total_value', s)} />}
       <select
         value={vals.status}
         onChange={e => setField('status', e.target.value !== '' ? Number(e.target.value) : '')}

@@ -587,6 +587,119 @@ img, svg { display: block; }
 .finance-list__item p { font-size: 14px; color: var(--muted); }
 
 /* =========================================
+   WHATSAPP
+   ========================================= */
+.wpp {
+  padding: 100px 0;
+  background: var(--navy);
+}
+.wpp__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.wpp__title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.wpp__text { font-size: 16px; color: rgba(255,255,255,.7); margin-bottom: 32px; line-height: 1.7; }
+.wpp-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.wpp-list li { display: flex; gap: 14px; align-items: flex-start; }
+.wpp-list__icon {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: rgba(34,197,94,.15);
+  color: #4ade80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wpp-list__icon svg { width: 16px; height: 16px; }
+.wpp-list strong { font-weight: 700; color: var(--white); display: block; margin-bottom: 2px; }
+.wpp-list p { font-size: 14px; color: rgba(255,255,255,.6); }
+.wpp__visual { display: flex; justify-content: center; }
+.wpp-chat {
+  width: 100%;
+  max-width: 380px;
+  background: #0b141a;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.wpp-chat__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #202c33;
+}
+.wpp-chat__avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wpp-chat__name { color: #e9edef; font-weight: 600; font-size: 15px; }
+.wpp-chat__status { color: #8696a0; font-size: 12px; }
+.wpp-chat__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 18px 26px;
+  min-height: 280px;
+}
+.wpp-msg {
+  align-self: flex-end;
+  max-width: 82%;
+  background: #005c4b;
+  color: #e9edef;
+  padding: 8px 10px 6px;
+  border-radius: 10px 10px 2px 10px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wpp-msg--in {
+  align-self: flex-start;
+  background: #202c33;
+  border-radius: 10px 10px 10px 2px;
+}
+.wpp-msg__time { align-self: flex-end; font-size: 11px; color: rgba(233,237,239,.6); }
+.wpp-msg__doc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0,0,0,.2);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.wpp-msg__doc-icon {
+  background: #ef4444;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 7px;
+  border-radius: 6px;
+}
+.wpp-msg__doc-name { font-weight: 600; font-size: 14px; }
+.wpp-msg__doc-meta { font-size: 12px; color: rgba(233,237,239,.65); }
+.wpp-msg__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.wpp-msg__photo { display: block; width: 100%; aspect-ratio: 1; border-radius: 6px; }
+.wpp-msg__photo--a { background: linear-gradient(135deg, #475569, #94a3b8); }
+.wpp-msg__photo--b { background: linear-gradient(135deg, #1e293b, #64748b); }
+
+/* =========================================
    CUSTOMIZATION
    ========================================= */
 .custom {
@@ -816,6 +929,68 @@ img, svg { display: block; }
 .footer__bottom p { font-size: 13px; color: #475569; text-align: center; }
 
 /* =========================================
+   FISCAL
+   ========================================= */
+.fiscal {
+  padding: 100px 0;
+  background: var(--white);
+}
+.fiscal__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.fiscal__content .section-title { margin-bottom: 16px; }
+.fiscal-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.fiscal-list li { display: flex; gap: 14px; align-items: flex-start; }
+.fiscal-list__icon {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: rgba(34,197,94,.12);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fiscal-list__icon svg { width: 16px; height: 16px; }
+.fiscal-list strong { font-weight: 700; color: var(--navy); display: block; margin-bottom: 2px; }
+.fiscal-list p { font-size: 14px; color: var(--muted); }
+.fiscal-doc__status {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(34,197,94,.15);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.fiscal-doc__rows { display: flex; flex-direction: column; margin-bottom: 24px; }
+.fiscal-doc__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  font-size: 14px;
+}
+.fiscal-doc__row span { color: #64748b; }
+.fiscal-doc__row strong { color: var(--white); font-weight: 600; text-align: right; }
+.fiscal-doc__ready {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(249,115,22,.12);
+  color: #fdba74;
+  font-size: 14px;
+  font-weight: 600;
+}
+.fiscal-doc__ready svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* =========================================
    RESPONSIVE
    ========================================= */
 @media (max-width: 1000px) {
@@ -826,6 +1001,8 @@ img, svg { display: block; }
   .hero__inner { grid-template-columns: 1fr; }
   .hero__visual { display: none; }
   .financial__inner { grid-template-columns: 1fr; }
+  .fiscal__inner { grid-template-columns: 1fr; gap: 40px; }
+  .wpp__inner { grid-template-columns: 1fr; gap: 40px; }
   .financial__visual { order: 2; }
   .cta-form__inner { grid-template-columns: 1fr; }
   .process__steps { flex-direction: column; align-items: center; }

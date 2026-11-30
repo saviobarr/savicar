@@ -1796,6 +1796,12 @@ tr.row-clickable:hover td {
   color: #94a3b8;
 }
 
+/* Total da linha de produto: mesma cor do total editável da linha de serviço */
+.line-row input[readonly].line-total {
+  background: #12131a;
+  color: #e2e8f0;
+}
+
 .line-index {
   background: #3a6ea8;
   color: #fff;
@@ -1881,4 +1887,14 @@ tr.row-clickable:hover td {
   font-weight: 800;
   letter-spacing: 0.05em;
   color: #94a3b8;
+}
+
+.tax-notice {
+  background: #b89a00;
+  color: #1a1a1a;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
 }
